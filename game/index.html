@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Lanterns</h1>
+      <p class="tagline">Two festival nights. One of them is lying.</p>
+    </div>
+    <div class="stats" aria-label="Game status">
+      <div class="stat">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="stat-level">1 / 8</span>
+      </div>
+      <div class="stat remaining">
+        <span class="stat-label">Differences left</span>
+        <span class="stat-value" id="stat-left">5</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="stat-time">2:30</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="stat-score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="stat-streak">×1</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-new" type="button">New scene</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="Two nearly identical festival scenes">
+    <figure class="panel">
+      <figcaption>Left night</figcaption>
+      <canvas id="panel-left" width="560" height="520" tabindex="0"
+        aria-label="Left scene. Click a spot that differs from the right scene, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel">
+      <figcaption>Right night</figcaption>
+      <canvas id="panel-right" width="560" height="520" tabindex="0"
+        aria-label="Right scene. Click a spot that differs from the left scene, or use arrow keys and Enter."></canvas>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div class="card">
+        <h2 id="overlay-title">Level clear</h2>
+        <p id="overlay-body"></p>
+        <div class="card-actions">
+          <button id="btn-overlay-main" type="button">Next level</button>
+          <button id="btn-overlay-again" type="button">Replay level</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    <p>
+      Click either picture where they differ. A wrong guess costs <strong>5 seconds</strong>.
+      Keyboard: <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move the ring,
+      <kbd>Enter</kbd> mark, <kbd>H</kbd> hint, <kbd>N</kbd> new scene.
+      Eight levels, five differences growing to twelve.
+    </p>
+    <p id="status" role="status" aria-live="polite"></p>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
